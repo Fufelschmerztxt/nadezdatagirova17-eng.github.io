@@ -259,9 +259,9 @@
         </a>
     </div>
 
-    <div class="section-title">Аудио-терминал (Плейлист)</div>
+    <div class="section-title">Аудио-терминал (Авто-плейлист)</div>
     <div class="player-box">
-        <div class="now-playing" id="trackTitle">Инициализация плейлиста...</div>
+        <div class="now-playing" id="trackTitle">Сканирование папки music...</div>
         
         <div class="controls">
             <button class="ctrl-btn" onclick="prevTrack()">|&lt; PREV</button>
@@ -284,9 +284,7 @@
 </div>
 
 <script>
-    const USER = 'nadezdatagirova17-eng';
-    const REPO = 'nadezdatagirova17-eng.github.io';
-    const FOLDER = 'music';
+    const GITHUB_API = 'https://github.com';
 
     const audio = document.getElementById('audio');
     const playBtn = document.getElementById('playBtn');
@@ -304,11 +302,10 @@
         audio.volume = volumeSlider.value;
     });
 
-    async function loadPlaylist() {
+    async function autoLoadMusic() {
         try {
-            const res = await fetch(`https://github.com{USER}/${REPO}/contents/${FOLDER}`);
-            const files = await res.json();
+            const response = await fetch(GITHUB_API);
+            if (!response.ok) throw new Error('Ошибка ответа GitHub');
+            const files = await response.json();
 
             tracks = files
-                .filter(f => f.name.toLowerCase().endsWith('.mp3'))
-                .map(f => ({
