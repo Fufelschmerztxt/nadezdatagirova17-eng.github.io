@@ -2,14 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f16">
 <title>PORTFOLIO // DESKTOP PLAYER</title>
 <style>
 :root{
     --bg:#0b0f16;
-    --bg2:#121826;
     --card:#141b29;
-    --card-soft:#1a2233;
     --text:#eef4ff;
     --dim:#8a9bb8;
     --line:rgba(255,255,255,.08);
@@ -18,37 +17,30 @@
     --accent:#7c5cff;
     --accent2:#39d0ff;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{
     font-family:'Segoe UI',system-ui,-apple-system,'Inter',Arial,sans-serif;
     background:radial-gradient(1200px 800px at 20% 10%, #182238 0%, var(--bg) 55%, #05070c 100%);
     color:var(--text);
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:32px;
+    min-height:100dvh;
+    display:flex;justify-content:center;align-items:center;
+    padding:clamp(14px,3vw,32px);
+    padding-left:max(clamp(14px,3vw,32px), env(safe-area-inset-left));
+    padding-right:max(clamp(14px,3vw,32px), env(safe-area-inset-right));
+    padding-top:max(clamp(14px,3vw,32px), env(safe-area-inset-top));
+    padding-bottom:max(clamp(14px,3vw,32px), env(safe-area-inset-bottom));
     overflow-x:hidden;
 }
-/* ===== фон-канвас ===== */
 #bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
-#bgOverlay{
-    position:fixed;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(circle at 50% 40%,transparent 30%,rgba(0,0,0,.55) 100%);
-}
+#bgOverlay{position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(circle at 50% 40%,transparent 30%,rgba(0,0,0,.55) 100%)}
 
-/* ===== каркас ===== */
 .app{
-    position:relative;z-index:5;
-    width:100%;max-width:980px;
-    display:grid;
-    grid-template-columns:340px 1fr;
-    gap:28px;
-    background:rgba(16,22,35,.82);
-    border:1px solid var(--line);
-    border-radius:28px;
-    padding:28px;
+    position:relative;z-index:5;width:100%;max-width:980px;
+    display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:clamp(16px,2.4vw,28px);
+    background:rgba(16,22,35,.82);border:1px solid var(--line);
+    border-radius:clamp(20px,2.4vw,28px);padding:clamp(16px,2.4vw,28px);
     backdrop-filter:blur(18px);
     box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
     animation:appIn .6s cubic-bezier(.2,.9,.2,1) both;
@@ -57,157 +49,154 @@ body{
 
 /* ===== обложка ===== */
 .cover-wrap{
-    position:relative;
-    border-radius:22px;
-    overflow:hidden;
-    aspect-ratio:1/1;
-    background:linear-gradient(135deg,#20304d,#0f1624);
-    box-shadow:0 20px 50px rgba(0,0,0,.5);
+    position:relative;border-radius:clamp(16px,2vw,22px);overflow:hidden;aspect-ratio:1/1;
+    background:#0f1624;box-shadow:0 20px 50px rgba(0,0,0,.5);
+    display:flex;align-items:center;justify-content:center;
+    width:100%;
 }
-.cover-wrap img{
-    width:100%;height:100%;object-fit:cover;display:block;
-    transition:transform .6s ease, opacity .5s ease;
-}
+.cover-wrap img{width:100%;height:100%;object-fit:cover;display:block;
+    transition:transform .6s ease, opacity .5s ease}
 .cover-wrap img.playing{animation:coverPulse 4s ease-in-out infinite}
 @keyframes coverPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.cover-badge{
-    position:absolute;left:14px;top:14px;
-    background:rgba(0,0,0,.55);
-    backdrop-filter:blur(8px);
-    padding:6px 12px;border-radius:999px;
-    font-size:.72rem;letter-spacing:1px;text-transform:uppercase;
-    color:#dbe7ff;border:1px solid rgba(255,255,255,.12);
-}
-.cover-eq{
-    position:absolute;right:14px;bottom:14px;
-    display:flex;gap:4px;align-items:flex-end;height:26px;
-}
-.cover-eq i{
-    display:block;width:4px;background:var(--accent2);border-radius:2px;
-    animation:eq 1s ease-in-out infinite;
-}
+.cover-badge{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.55);
+    backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;font-size:clamp(.62rem,1.4vw,.72rem);
+    letter-spacing:1px;text-transform:uppercase;color:#dbe7ff;
+    border:1px solid rgba(255,255,255,.12)}
+.cover-eq{position:absolute;right:12px;bottom:12px;display:flex;gap:4px;align-items:flex-end;height:24px}
+.cover-eq i{display:block;width:4px;background:var(--accent2);border-radius:2px;animation:eq 1s ease-in-out infinite}
 .cover-eq i:nth-child(2){animation-delay:.15s}
 .cover-eq i:nth-child(3){animation-delay:.3s}
 .cover-eq i:nth-child(4){animation-delay:.45s}
-@keyframes eq{0%,100%{height:6px}50%{height:24px}}
+@keyframes eq{0%,100%{height:6px}50%{height:22px}}
 .cover-wrap:not(.active) .cover-eq i{animation-play-state:paused;height:6px;opacity:.4}
 
-/* ===== правая часть ===== */
+.cover-upload{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.55);
+    backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);color:#fff;
+    font-family:inherit;font-size:clamp(.62rem,1.4vw,.72rem);padding:6px 10px;border-radius:999px;
+    cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.cover-upload:hover{background:rgba(124,92,255,.65);border-color:var(--accent)}
+.cover-upload input{display:none}
+.cover-clear{position:absolute;right:10px;top:42px;background:rgba(0,0,0,.55);
+    backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);color:#ffb3b3;
+    font-family:inherit;font-size:clamp(.62rem,1.4vw,.72rem);padding:5px 9px;border-radius:999px;
+    cursor:pointer;transition:.2s}
+.cover-clear:hover{background:rgba(255,80,80,.6);border-color:#ff5c5c;color:#fff}
+
 .info{display:flex;flex-direction:column;min-width:0}
-.top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .brand{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
 .theme-switch{position:relative}
-.theme-btn{
-    background:var(--pill);border:1px solid var(--line);color:var(--text);
+.theme-btn{background:var(--pill);border:1px solid var(--line);color:var(--text);
     font-family:inherit;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;
-    padding:6px 12px;border-radius:999px;cursor:pointer;transition:.2s;
-}
+    padding:6px 12px;border-radius:999px;cursor:pointer;transition:.2s}
 .theme-btn:hover{background:var(--pill-hover)}
-.theme-menu{
-    position:absolute;right:0;top:calc(100% + 8px);
-    min-width:220px;list-style:none;padding:6px;
-    background:#0e1523;border:1px solid var(--line);border-radius:14px;
-    box-shadow:0 18px 40px rgba(0,0,0,.55);
-    opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s;z-index:50;
-}
+.theme-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:210px;
+    list-style:none;padding:6px;background:#0e1523;border:1px solid var(--line);
+    border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.55);
+    opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s;z-index:50}
 .theme-menu.open{opacity:1;visibility:visible;transform:translateY(0)}
-.theme-menu li{
-    padding:9px 12px;border-radius:10px;font-size:.8rem;cursor:pointer;
-    display:flex;justify-content:space-between;gap:8px;
-}
+.theme-menu li{padding:9px 12px;border-radius:10px;font-size:.8rem;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
 .theme-menu li:hover{background:var(--pill-hover)}
 .theme-menu li.active{color:var(--accent2);background:rgba(57,208,255,.1)}
 .theme-menu li small{color:var(--dim)}
 
-.title{font-size:1.55rem;font-weight:700;line-height:1.15;margin-bottom:4px;word-break:break-word}
-.author{font-size:.9rem;color:var(--dim);margin-bottom:18px}
+.title{font-size:clamp(1.15rem,3.2vw,1.55rem);font-weight:700;line-height:1.15;margin-bottom:4px;word-break:break-word}
+.author{font-size:clamp(.78rem,2vw,.9rem);color:var(--dim);margin-bottom:14px}
 
-/* кнопки-пилюли как на скриншоте */
-.pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.pill{
-    display:inline-flex;align-items:center;gap:8px;
-    background:var(--pill);border:1px solid var(--line);
-    color:var(--text);font-family:inherit;font-size:.82rem;
-    padding:9px 14px;border-radius:999px;cursor:pointer;transition:.2s;
-}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--pill);
+    border:1px solid var(--line);color:var(--text);font-family:inherit;font-size:.8rem;
+    padding:8px 12px;border-radius:999px;cursor:pointer;transition:.2s;min-height:38px}
 .pill:hover{background:var(--pill-hover);transform:translateY(-1px)}
 .pill svg{width:16px;height:16px;fill:currentColor}
-.pill.accent{background:linear-gradient(135deg,var(--accent),#4a8dff);border-color:transparent}
 
-/* прогресс */
-.progress-area{margin-top:auto;margin-bottom:18px}
-.progress{
-    position:relative;height:6px;border-radius:999px;background:rgba(255,255,255,.1);
-    cursor:pointer;margin-bottom:8px;
-}
-.progress-fill{
-    position:absolute;left:0;top:0;height:100%;width:0%;border-radius:999px;
-    background:linear-gradient(90deg,var(--accent),var(--accent2));
-    transition:width .1s linear;
-}
-.progress-thumb{
-    position:absolute;top:50%;width:14px;height:14px;border-radius:50%;
+.progress-area{margin-top:auto;margin-bottom:16px}
+.progress{position:relative;height:6px;border-radius:999px;background:rgba(255,255,255,.1);cursor:pointer;margin-bottom:8px}
+.progress-fill{position:absolute;left:0;top:0;height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .1s linear}
+.progress-thumb{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;
     background:#fff;transform:translate(-50%,-50%);left:0%;
-    box-shadow:0 0 10px rgba(255,255,255,.6);transition:left .1s linear;
-}
+    box-shadow:0 0 10px rgba(255,255,255,.6);transition:left .1s linear}
 .time-row{display:flex;justify-content:space-between;font-size:.72rem;color:var(--dim)}
 
-/* управление */
-.controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-bottom:20px}
-.icon-btn{
-    background:none;border:none;color:var(--dim);cursor:pointer;
-    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
-    transition:.2s;
-}
+.controls{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,22px);margin-bottom:18px}
+.icon-btn{background:none;border:none;color:var(--dim);cursor:pointer;
+    width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:.2s}
 .icon-btn:hover{color:var(--text);background:rgba(255,255,255,.07)}
 .icon-btn svg{width:20px;height:20px;fill:currentColor}
-.play-btn{
-    width:64px;height:64px;border-radius:50%;border:none;cursor:pointer;
+.play-btn{width:64px;height:64px;border-radius:50%;border:none;cursor:pointer;
     background:#fff;color:#0b0f16;display:grid;place-items:center;
-    box-shadow:0 10px 30px rgba(255,255,255,.25);
-    transition:transform .15s, box-shadow .2s;
-}
+    box-shadow:0 10px 30px rgba(255,255,255,.25);transition:transform .15s, box-shadow .2s;flex:none}
 .play-btn:hover{transform:scale(1.05);box-shadow:0 12px 36px rgba(255,255,255,.35)}
 .play-btn svg{width:26px;height:26px;fill:currentColor}
 .play-btn .pause-icon{display:none}
 .play-btn.playing .play-icon{display:none}
 .play-btn.playing .pause-icon{display:block}
 
-/* громкость + плейлист */
-.bottom-row{display:flex;align-items:center;gap:14px}
-.volume-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.bottom-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.volume-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:140px}
 .volume-wrap svg{width:18px;height:18px;fill:var(--dim);flex:none}
-input[type=range].volume{
-    width:100%;accent-color:var(--accent2);cursor:pointer;
-}
-.playlist-toggle{
-    background:var(--pill);border:1px solid var(--line);color:var(--text);
-    font-family:inherit;font-size:.78rem;padding:8px 14px;border-radius:999px;
-    cursor:pointer;transition:.2s;white-space:nowrap;
-}
+input[type=range].volume{width:100%;accent-color:var(--accent2);cursor:pointer;height:28px}
+.playlist-toggle{background:var(--pill);border:1px solid var(--line);color:var(--text);
+    font-family:inherit;font-size:.78rem;padding:9px 14px;border-radius:999px;
+    cursor:pointer;transition:.2s;white-space:nowrap;min-height:38px}
 .playlist-toggle:hover{background:var(--pill-hover)}
 
-.playlist{
-    list-style:none;margin-top:14px;
-    max-height:180px;overflow-y:auto;
-    border-top:1px solid var(--line);
-    padding-top:8px;
-}
-.playlist li{
-    padding:9px 12px;border-radius:10px;cursor:pointer;
-    font-size:.8rem;color:var(--dim);display:flex;justify-content:space-between;gap:10px;
-    transition:.15s;
-}
+.playlist{list-style:none;margin-top:14px;max-height:180px;overflow-y:auto;
+    border-top:1px solid var(--line);padding-top:8px}
+.playlist li{padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.8rem;
+    color:var(--dim);display:flex;justify-content:space-between;gap:10px;transition:.15s;align-items:center}
 .playlist li:hover{background:rgba(255,255,255,.06);color:var(--text)}
 .playlist li.active{background:rgba(124,92,255,.16);color:#fff}
-.playlist li span.dur{color:var(--dim);font-size:.72rem}
+.playlist li .thumb{width:28px;height:28px;border-radius:6px;object-fit:cover;flex:none;background:#1b2436}
 
-/* адаптив */
-@media (max-width:820px){
-    .app{grid-template-columns:1fr;max-width:460px;padding:20px}
-    .cover-wrap{max-width:320px;margin:0 auto}
-    .title{font-size:1.3rem}
+.visitor-tag{font-size:.68rem;color:var(--dim);margin-top:4px;letter-spacing:.5px;word-break:break-all}
+.visitor-tag b{color:var(--accent2);font-weight:600}
+
+/* ===== ПЛАНШЕТ / ТЕЛЕФОН ===== */
+@media (max-width:900px){
+    body{align-items:flex-start}
+    .app{
+        grid-template-columns:1fr;
+        max-width:560px;
+        gap:16px;
+    }
+    .cover-wrap{
+        max-width:min(340px,80vw);
+        margin:0 auto;
+    }
 }
+
+/* ===== УЗКИЙ ТЕЛЕФОН ===== */
+@media (max-width:480px){
+    .app{padding:14px;border-radius:20px}
+    .cover-wrap{max-width:min(260px,74vw)}
+    .title{font-size:1.15rem}
+    .author{font-size:.78rem;margin-bottom:10px}
+    .pills{gap:6px;margin-bottom:14px}
+    .pill{padding:7px 10px;font-size:.74rem;min-height:34px}
+    .play-btn{width:58px;height:58px}
+    .play-btn svg{width:23px;height:23px}
+    .icon-btn{width:40px;height:40px}
+    .controls{gap:10px;margin-bottom:14px}
+    .progress-area{margin-bottom:12px}
+    .playlist{max-height:150px}
+    .playlist li{padding:8px 10px;font-size:.76rem}
+    .cover-upload,.cover-clear{font-size:.62rem;padding:5px 8px}
+    .cover-clear{top:38px}
+    .theme-menu{min-width:190px}
+    .visitor-tag{display:none} /* на телефоне прячем, чтобы не мешал */
+}
+
+/* горизонтальная ориентация телефона */
+@media (max-height:500px) and (orientation:landscape){
+    body{align-items:flex-start;padding:10px}
+    .app{grid-template-columns:180px 1fr;max-width:760px;padding:14px}
+    .cover-wrap{max-width:180px}
+    .pills{display:none}
+    .playlist{max-height:110px}
+}
+
 ::-webkit-scrollbar{width:8px}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:8px}
 </style>
@@ -218,15 +207,17 @@ input[type=range].volume{
 <div id="bgOverlay"></div>
 
 <div class="app">
-    <!-- Обложка -->
     <div class="cover-wrap" id="coverWrap">
-        <img id="coverImg" alt="cover"
-             src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23233052'/><stop offset='1' stop-color='%230d1320'/></linearGradient></defs><rect width='600' height='600' fill='url(%23g)'/><text x='50%25' y='50%25' fill='%236f86b5' font-family='Arial' font-size='38' text-anchor='middle'>NO COVER</text></svg>">
+        <img id="coverImg" alt="cover" src="">
         <div class="cover-badge" id="coverBadge">AUDIO</div>
+        <label class="cover-upload" title="Загрузить свою заставку для этого трека">
+            🖼 Обложка
+            <input type="file" id="coverUpload" accept="image/*">
+        </label>
+        <button class="cover-clear" id="coverClear" title="Удалить мою обложку">✕ сброс</button>
         <div class="cover-eq"><i></i><i></i><i></i><i></i></div>
     </div>
 
-    <!-- Инфо и плеер -->
     <div class="info">
         <div class="top-row">
             <div class="brand">DESKTOP // PLAYER</div>
@@ -243,6 +234,7 @@ input[type=range].volume{
 
         <div class="title" id="trackTitle">Загрузка плейлиста...</div>
         <div class="author" id="trackAuthor">GitHub • music/</div>
+        <div class="visitor-tag" id="visitorTag">Посетитель: —</div>
 
         <div class="pills">
             <button class="pill" onclick="like()">
@@ -307,7 +299,10 @@ input[type=range].volume{
 const USERNAME='nadezdatagirova17-eng';
 const REPO='nadezdatagirova17-eng.github.io';
 const FOLDER='music';
+const COVERS_ROOT='covers';
+const COVERS_IN_MUSIC='music/covers';
 const API_URL=`https://api.github.com/repos/${USERNAME}/${REPO}/contents/${FOLDER}`;
+
 const DEFAULT_COVER="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23233052'/><stop offset='1' stop-color='%230d1320'/></linearGradient></defs><rect width='600' height='600' fill='url(%23g)'/><text x='50%25' y='50%25' fill='%236f86b5' font-family='Arial' font-size='38' text-anchor='middle'>NO COVER</text></svg>";
 
 const audio=document.getElementById('audio');
@@ -316,6 +311,8 @@ const trackTitle=document.getElementById('trackTitle');
 const trackAuthor=document.getElementById('trackAuthor');
 const coverImg=document.getElementById('coverImg');
 const coverWrap=document.getElementById('coverWrap');
+const coverUpload=document.getElementById('coverUpload');
+const coverClear=document.getElementById('coverClear');
 const playlistEl=document.getElementById('playlist');
 const progressBox=document.getElementById('progressBox');
 const progressFill=document.getElementById('progressFill');
@@ -324,8 +321,97 @@ const currentTimeEl=document.getElementById('currentTime');
 const durationEl=document.getElementById('duration');
 const volumeSlider=document.getElementById('volume');
 const loopBtn=document.getElementById('loopBtn');
+const visitorTag=document.getElementById('visitorTag');
 
 let tracks=[],currentIndex=0,loopMode=false;
+
+/* ================== VISITOR + INDEXEDDB ================== */
+function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+function getVisitorId(){
+    let id=safeGet('visitor_id');
+    if(!id){
+        id='v_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+        safeSet('visitor_id',id);
+    }
+    return id;
+}
+const VISITOR_ID=getVisitorId();
+if(visitorTag)visitorTag.innerHTML='Посетитель: <b>'+VISITOR_ID+'</b> (обложки сохраняются для этого ID)';
+
+let dbPromise=null;
+function openDB(){
+    if(dbPromise)return dbPromise;
+    dbPromise=new Promise((resolve,reject)=>{
+        try{
+            const req=indexedDB.open('audio_player_db',1);
+            req.onupgradeneeded=()=>{
+                const db=req.result;
+                if(!db.objectStoreNames.contains('covers')){
+                    db.createObjectStore('covers',{keyPath:'key'});
+                }
+            };
+            req.onsuccess=()=>resolve(req.result);
+            req.onerror=()=>reject(req.error);
+        }catch(e){reject(e)}
+    });
+    return dbPromise;
+}
+function coverKey(trackName){return VISITOR_ID+'::'+trackName}
+
+async function saveCover(trackName,dataUrl){
+    try{
+        const db=await openDB();
+        await new Promise((res,rej)=>{
+            const tx=db.transaction('covers','readwrite');
+            tx.objectStore('covers').put({key:coverKey(trackName),data:dataUrl});
+            tx.oncomplete=res;tx.onerror=()=>rej(tx.error);
+        });
+    }catch(e){}
+}
+async function loadCover(trackName){
+    try{
+        const db=await openDB();
+        return await new Promise((res,rej)=>{
+            const tx=db.transaction('covers','readonly');
+            const req=tx.objectStore('covers').get(coverKey(trackName));
+            req.onsuccess=()=>res(req.result?req.result.data:null);
+            req.onerror=()=>rej(req.error);
+        });
+    }catch(e){return null}
+}
+async function removeCover(trackName){
+    try{
+        const db=await openDB();
+        await new Promise((res,rej)=>{
+            const tx=db.transaction('covers','readwrite');
+            tx.objectStore('covers').delete(coverKey(trackName));
+            tx.oncomplete=res;tx.onerror=()=>rej(tx.error);
+        });
+    }catch(e){}
+}
+async function loadAllCovers(){
+    const map={};
+    try{
+        const db=await openDB();
+        await new Promise((res,rej)=>{
+            const tx=db.transaction('covers','readonly');
+            const req=tx.objectStore('covers').getAll();
+            req.onsuccess=()=>{
+                (req.result||[]).forEach(r=>{
+                    const [vid,track]=r.key.split('::');
+                    if(vid===VISITOR_ID)map[track]=r.data;
+                });
+                res();
+            };
+            req.onerror=()=>rej(req.error);
+        });
+    }catch(e){}
+    return map;
+}
+
+let userCovers={};
 
 audio.volume=parseFloat(volumeSlider.value);
 volumeSlider.addEventListener('input',()=>{audio.volume=parseFloat(volumeSlider.value)});
@@ -335,8 +421,6 @@ function formatTime(s){
     const m=Math.floor(s/60),sec=Math.floor(s%60);
     return `${m}:${sec<10?'0':''}${sec}`;
 }
-function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
-function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
 /* ================== ЗАГРУЗКА СПИСКА ================== */
 async function loadTracks(){
@@ -374,11 +458,24 @@ function applyTracks(list){
     renderPlaylist();
     loadTrack(0);
 }
+
+/* ================== ПЛЕЙЛИСТ ================== */
 function renderPlaylist(){
     playlistEl.innerHTML='';
     tracks.forEach((t,i)=>{
         const li=document.createElement('li');
-        li.innerHTML=`<span>${t.name.replace(/\.[^.]+$/,'')}</span><span class="dur">—</span>`;
+        const base=t.name.replace(/\.[^.]+$/,'');
+        const img=document.createElement('img');
+        img.className='thumb';
+        img.src=userCovers[t.name]||DEFAULT_COVER;
+        img.onerror=()=>{img.src=DEFAULT_COVER};
+        const span=document.createElement('span');
+        span.textContent=base;
+        span.style.flex='1';
+        span.style.overflow='hidden';
+        span.style.textOverflow='ellipsis';
+        span.style.whiteSpace='nowrap';
+        li.appendChild(img);li.appendChild(span);
         li.addEventListener('click',()=>{loadTrack(i);playAudio()});
         playlistEl.appendChild(li);
     });
@@ -392,23 +489,16 @@ function loadTrack(index){
     if(!tracks.length)return;
     currentIndex=(index+tracks.length)%tracks.length;
     const track=tracks[currentIndex];
+    const base=track.name.replace(/\.[^.]+$/,'');
+    const enc=encodeURIComponent(base);
 
     audio.src=track.download_url;
     audio.load();
 
-    const cleanName=track.name.replace(/\.[^.]+$/,'');
-    trackTitle.textContent=cleanName;
+    trackTitle.textContent=base;
     trackAuthor.textContent='GitHub • music/'+track.name.split('.').pop().toLowerCase();
 
-    // обложка: пробуем одноимённую картинку, иначе дефолт
-    const base=track.name.replace(/\.[^.]+$/,'');
-    const coverCandidates=[`${FOLDER}/${base}.jpg`,`${FOLDER}/${base}.jpeg`,`${FOLDER}/${base}.png`,`${FOLDER}/cover.jpg`];
-    setCover(DEFAULT_COVER);
-    coverCandidates.forEach(src=>{
-        const img=new Image();
-        img.onload=()=>{if(img.naturalWidth>10)setCover(src)};
-        img.src=src;
-    });
+    applyCoverForCurrent(track,enc);
 
     progressFill.style.width='0%';
     progressThumb.style.left='0%';
@@ -416,15 +506,87 @@ function loadTrack(index){
     durationEl.textContent='0:00';
     updateActive();
 }
-function setCover(src){
-    coverImg.src=src;
+
+async function applyCoverForCurrent(track,enc){
+    let custom=userCovers[track.name];
+    if(!custom){
+        custom=await loadCover(track.name);
+        if(custom)userCovers[track.name]=custom;
+    }
+    if(custom){coverImg.src=custom;return}
+
+    const candidates=[
+        `${COVERS_ROOT}/${enc}.png`,
+        `${COVERS_ROOT}/${enc}.jpg`,
+        `${COVERS_ROOT}/${enc}.jpeg`,
+        `${COVERS_ROOT}/${enc}.webp`,
+        `${COVERS_IN_MUSIC}/${enc}.png`,
+        `${COVERS_IN_MUSIC}/${enc}.jpg`,
+        `${COVERS_IN_MUSIC}/${enc}.jpeg`,
+        `${COVERS_IN_MUSIC}/${enc}.webp`,
+        `${FOLDER}/${enc}.png`,
+        `${FOLDER}/${enc}.jpg`,
+        `${FOLDER}/cover.jpg`
+    ];
+    let found=false,tried=0;
+    const tryNext=()=>{
+        if(found||tried>=candidates.length){
+            if(!found)coverImg.src=DEFAULT_COVER;
+            return;
+        }
+        const src=candidates[tried++];
+        const im=new Image();
+        im.onload=()=>{
+            if(im.naturalWidth>10){found=true;coverImg.src=src}
+            else tryNext();
+        };
+        im.onerror=tryNext;
+        im.src=src;
+    };
+    tryNext();
 }
+
+/* ================== РУЧНАЯ ЗАГРУЗКА ОБЛОЖКИ ================== */
+coverUpload.addEventListener('change',e=>{
+    const file=e.target.files[0];
+    if(!file||!tracks.length)return;
+    const reader=new FileReader();
+    reader.onload=async ()=>{
+        const dataUrl=reader.result;
+        const track=tracks[currentIndex];
+        userCovers[track.name]=dataUrl;
+        await saveCover(track.name,dataUrl);
+        coverImg.src=dataUrl;
+        const li=playlistEl.children[currentIndex];
+        if(li){
+            const thumb=li.querySelector('.thumb');
+            if(thumb)thumb.src=dataUrl;
+        }
+    };
+    reader.readAsDataURL(file);
+    e.target.value='';
+});
+
+coverClear.addEventListener('click',async ()=>{
+    if(!tracks.length)return;
+    const track=tracks[currentIndex];
+    delete userCovers[track.name];
+    await removeCover(track.name);
+    const base=track.name.replace(/\.[^.]+$/,'');
+    applyCoverForCurrent(track,encodeURIComponent(base));
+    const li=playlistEl.children[currentIndex];
+    if(li){
+        const thumb=li.querySelector('.thumb');
+        if(thumb)thumb.src=DEFAULT_COVER;
+    }
+});
 
 /* ================== УПРАВЛЕНИЕ ================== */
 function playAudio(){
     audio.play().then(()=>{
         playBtn.classList.add('playing');
         coverWrap.classList.add('active');
+        coverImg.classList.add('playing');
     }).catch(err=>{
         trackAuthor.textContent='Не удалось воспроизвести: '+err.message;
     });
@@ -436,6 +598,7 @@ function togglePlay(){
         audio.pause();
         playBtn.classList.remove('playing');
         coverWrap.classList.remove('active');
+        coverImg.classList.remove('playing');
     }
 }
 function prevTrack(){if(!tracks.length)return;loadTrack(currentIndex-1);playAudio()}
@@ -446,12 +609,8 @@ function shufflePlay(){
     while(tracks.length>1&&i===currentIndex)i=Math.floor(Math.random()*tracks.length);
     loadTrack(i);playAudio();
 }
-function toggleLoop(){
-    loopMode=!loopMode;
-    loopBtn.style.color=loopMode?'var(--accent2)':'';
-}
+function toggleLoop(){loopMode=!loopMode;loopBtn.style.color=loopMode?'var(--accent2)':''}
 
-/* прогресс */
 progressBox.addEventListener('click',e=>{
     if(!audio.duration)return;
     const rect=progressBox.getBoundingClientRect();
@@ -465,23 +624,17 @@ audio.addEventListener('timeupdate',()=>{
     progressThumb.style.left=pct+'%';
     currentTimeEl.textContent=formatTime(audio.currentTime);
 });
-audio.addEventListener('loadedmetadata',()=>{
-    durationEl.textContent=formatTime(audio.duration);
-});
+audio.addEventListener('loadedmetadata',()=>{durationEl.textContent=formatTime(audio.duration)});
 audio.addEventListener('ended',()=>{
     if(loopMode){audio.currentTime=0;playAudio()}
     else nextTrack();
 });
-audio.addEventListener('error',()=>{
-    trackAuthor.textContent='Ошибка загрузки трека';
-});
+audio.addEventListener('error',()=>{trackAuthor.textContent='Ошибка загрузки трека'});
 
-/* лайки-заглушки */
 let likes=80;
 function like(){likes++;document.getElementById('likeCount').textContent=likes}
 function dislike(){trackAuthor.textContent='Дизлайк учтён (шутка)'}
 
-/* плейлист показать/скрыть */
 function togglePlaylist(){
     const p=document.getElementById('playlist');
     p.style.display=p.style.display==='none'?'block':'none';
@@ -525,7 +678,6 @@ function draw(){
     const bg=ctx.createRadialGradient(W*.5,H*.4,50,W*.5,H*.4,Math.max(W,H)*.8);
     bg.addColorStop(0,'#111a2b');bg.addColorStop(1,'#05070c');
     ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-
     for(const p of parts){
         p.x+=p.vx;p.y+=p.vy;
         if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;
@@ -557,7 +709,10 @@ themeMenu.querySelectorAll('li').forEach(li=>{
 });
 
 /* ================== СТАРТ ================== */
-loadTracks();
+(async function init(){
+    userCovers=await loadAllCovers();
+    await loadTracks();
+})();
 </script>
 </body>
 </html>
