@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои работы и музыка</title>
+</head>
+<body>
+    <h1>Мои проекты</h1>
+    <ul>
+        <li><a href="https://github.com" target="_blank">Мой первый проект</a></li>
+        <li><a href="https://t.me" target="_blank">Мой Telegram</a></li>
+    </ul>
+
+    <h2>Мой плейлист</h2>
+    <audio id="player" controls src="music/track1.mp3"></audio>
+    <ul id="playlist">
+        <li onclick="playTrack('music/track1.mp3')">1. Первый трек</li>
+        <li onclick="playTrack('music/track2.mp3')">2. Второй трек</li>
+    </ul>
+
+    <script>
+        function playTrack(file) {
+            const player = document.getElementById('player');
+            player.src = file;
+            player.play();
+        }
+    </script>
+</body>
+</html>
