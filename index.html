@@ -215,7 +215,6 @@
     const USERNAME = 'nadezdatagirova17-eng';
     const REPO     = 'nadezdatagirova17-eng.github.io';
     const FOLDER   = 'music';
-    // ВАЖНО: api.github.com, а не github.com
     const API_URL  = `https://api.github.com/repos/${USERNAME}/${REPO}/contents/${FOLDER}`;
 
     const audio         = document.getElementById('audio');
@@ -232,7 +231,7 @@
     let currentIndex = 0;
     let isPlaying = false;
 
-    audio.volume = volumeSlider.value;
+    audio.volume = parseFloat(volumeSlider.value);
 
     volumeSlider.addEventListener('input', () => {
         audio.volume = parseFloat(volumeSlider.value);
@@ -245,41 +244,48 @@
         return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
-    // ---------- Загрузка списка треков ----------
+    // Безопасная работа с localStorage (в sandbox-iframe может быть запрещён)
+    function safeGetItem(key) {
+        try { return localStorage.getItem(key); }
+        catch (e) { return null; }
+    }
+    function safeSetItem(key, value) {
+        try { localStorage.setItem(key, value); }
+        catch (e) { /* игнорируем */ }
+    }
+
     async function loadTracks() {
         try {
-            // Кэш на 1 час, чтобы не упираться в лимит GitHub API (60 req/hour)
             const cacheKey = `tracks_${USERNAME}_${REPO}_${FOLDER}`;
-            const cached = localStorage.getItem(cacheKey);
+            const cached = safeGetItem(cacheKey);
             if (cached) {
-                const { data, ts } = JSON.parse(cached);
-                if (Date.now() - ts < 3600_000) {
-                    applyTracks(data);
-                    return;
-                }
+                try {
+                    const { data, ts } = JSON.parse(cached);
+                    if (Date.now() - ts < 3600_000 && Array.isArray(data)) {
+                        applyTracks(data);
+                        return;
+                    }
+                } catch (e) { /* битый кэш — игнорируем */ }
             }
 
             const res = await fetch(API_URL, {
                 headers: { 'Accept': 'application/vnd.github+json' }
             });
+
             if (!res.ok) {
-                if (res.status === 404) {
-                    throw new Error('Папка music не найдена в репозитории');
-                }
-                if (res.status === 403) {
-                    throw new Error('Лимит GitHub API исчерпан. Попробуйте позже.');
-                }
+                if (res.status === 404) throw new Error('Папка music не найдена в репозитории');
+                if (res.status === 403) throw new Error('Лимит GitHub API исчерпан. Попробуйте позже.');
                 throw new Error(`HTTP ${res.status}`);
             }
+
             const data = await res.json();
 
-            // Оставляем только аудиофайлы
             const audioFiles = data.filter(item =>
                 item.type === 'file' &&
                 /\.(mp3|ogg|wav|m4a|flac|aac)$/i.test(item.name)
             );
 
-            localStorage.setItem(cacheKey, JSON.stringify({
+            safeSetItem(cacheKey, JSON.stringify({
                 data: audioFiles,
                 ts: Date.now()
             }));
@@ -324,13 +330,11 @@
         });
     }
 
-    // ---------- Управление воспроизведением ----------
     function loadTrack(index) {
         if (!tracks.length) return;
         currentIndex = (index + tracks.length) % tracks.length;
         const track = tracks[currentIndex];
 
-        // download_url — прямой URL к файлу на raw.githubusercontent.com
         audio.src = track.download_url;
         audio.load();
 
@@ -382,7 +386,6 @@
         audio.currentTime = ratio * audio.duration;
     }
 
-    // ---------- События audio ----------
     audio.addEventListener('timeupdate', () => {
         if (!audio.duration) return;
         const pct = (audio.currentTime / audio.duration) * 100;
@@ -395,16 +398,16 @@
     });
 
     audio.addEventListener('ended', () => {
-        // Авто-переход к следующему треку
         nextTrack();
     });
 
     audio.addEventListener('error', () => {
         console.error('Audio error', audio.error);
-        trackTitle.textContent = 'Ошибка загрузки трека: ' + tracks[currentIndex]?.name;
+        if (tracks[currentIndex]) {
+            trackTitle.textContent = 'Ошибка загрузки трека: ' + tracks[currentIndex].name;
+        }
     });
 
-    // ---------- Старт ----------
     loadTracks();
 </script>
 </body>
