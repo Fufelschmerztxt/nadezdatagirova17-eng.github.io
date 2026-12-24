@@ -14,13 +14,7 @@
             --text-main: #e2f1f8;
             --text-dim: #6c8899;
         }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Consolas', 'Courier New', monospace;
             background-color: var(--bg-dark);
@@ -30,14 +24,13 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 15% 15%, rgba(0, 243, 255, 0.15) 0%, transparent 45%),
                 radial-gradient(circle at 85% 85%, rgba(0, 255, 136, 0.12) 0%, transparent 45%),
                 linear-gradient(var(--grid-line) 1px, transparent 1px),
                 linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
             background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
         }
-
         .terminal {
             width: 100%;
             max-width: 760px;
@@ -48,78 +41,53 @@
             padding: 28px;
             position: relative;
         }
-
         .terminal::before, .terminal::after {
             content: '';
             position: absolute;
-            width: 14px;
-            height: 14px;
+            width: 14px; height: 14px;
             border: 3px solid var(--neon-emerald);
         }
         .terminal::before { top: -4px; left: -4px; border-right: none; border-bottom: none; }
         .terminal::after { bottom: -4px; right: -4px; border-left: none; border-top: none; }
-
         .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            display: flex; justify-content: space-between; align-items: center;
             border-bottom: 1px solid rgba(0, 243, 255, 0.25);
-            padding-bottom: 16px;
-            margin-bottom: 24px;
+            padding-bottom: 16px; margin-bottom: 24px;
         }
-
         .header h1 {
-            font-size: 1.3rem;
-            letter-spacing: 2px;
+            font-size: 1.3rem; letter-spacing: 2px;
             color: var(--neon-cyan);
             text-shadow: 0 0 12px rgba(0, 243, 255, 0.6);
         }
-
         .status-badge {
-            font-size: 0.75rem;
-            padding: 4px 10px;
+            font-size: 0.75rem; padding: 4px 10px;
             border: 1px solid var(--neon-emerald);
             color: var(--neon-emerald);
             box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
             text-transform: uppercase;
         }
-
         .section-title {
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
+            font-size: 0.85rem; color: var(--text-dim);
+            text-transform: uppercase; letter-spacing: 1.5px;
             margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            display: flex; align-items: center; gap: 8px;
         }
-
-        .section-title::before {
-            content: '■';
-            color: var(--neon-emerald);
-        }
-
+        .section-title::before { content: '■'; color: var(--neon-emerald); }
         .works-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 12px;
-            margin-bottom: 30px;
+            gap: 12px; margin-bottom: 30px;
         }
-
         .work-btn {
-            display: block;
-            text-decoration: none;
+            display: block; text-decoration: none;
             color: var(--text-main);
             background: rgba(0, 243, 255, 0.05);
             border: 1px solid rgba(0, 243, 255, 0.3);
             padding: 14px 16px;
-            font-weight: 700;
-            font-size: 0.9rem;
+            font-weight: 700; font-size: 0.9rem;
             transition: all 0.2s ease;
             position: relative;
         }
-
         .work-btn:hover {
             background: rgba(0, 243, 255, 0.15);
             border-color: var(--neon-cyan);
@@ -127,104 +95,67 @@
             transform: translateY(-2px);
             color: #fff;
         }
-
         .work-btn span {
-            display: block;
-            font-size: 0.72rem;
-            font-weight: 400;
-            color: var(--neon-emerald);
-            margin-top: 4px;
+            display: block; font-size: 0.72rem;
+            font-weight: 400; color: var(--neon-emerald); margin-top: 4px;
         }
-
         .player-box {
             background: rgba(5, 8, 12, 0.9);
             border: 1px solid rgba(0, 255, 136, 0.35);
-            padding: 20px;
-            margin-bottom: 18px;
+            padding: 20px; margin-bottom: 18px;
             box-shadow: inset 0 0 25px rgba(0, 255, 136, 0.06);
         }
-
         .now-playing {
-            font-size: 0.95rem;
-            color: var(--neon-emerald);
+            font-size: 0.95rem; color: var(--neon-emerald);
             margin-bottom: 14px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
             text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
         }
-
         .controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 14px;
-            flex-wrap: wrap;
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 14px; flex-wrap: wrap;
         }
-
         .ctrl-btn {
             background: transparent;
             border: 1px solid var(--neon-cyan);
             color: var(--neon-cyan);
-            font-family: inherit;
-            font-weight: 700;
-            padding: 8px 16px;
-            cursor: pointer;
+            font-family: inherit; font-weight: 700;
+            padding: 8px 16px; cursor: pointer;
             transition: 0.15s;
         }
-
         .ctrl-btn:hover {
             background: var(--neon-cyan);
             color: #000;
             box-shadow: 0 0 15px var(--neon-cyan);
         }
-
         .progress-container {
-            width: 100%;
-            height: 10px;
+            width: 100%; height: 10px;
             background: #131c26;
             border: 1px solid rgba(0, 243, 255, 0.3);
-            cursor: pointer;
-            position: relative;
-            margin-bottom: 8px;
+            cursor: pointer; position: relative; margin-bottom: 8px;
         }
-
         .progress-bar {
-            height: 100%;
-            width: 0%;
+            height: 100%; width: 0%;
             background: linear-gradient(90deg, var(--neon-cyan), var(--neon-emerald));
             box-shadow: 0 0 12px var(--neon-emerald);
         }
-
         .time-row {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.75rem;
-            color: var(--text-dim);
+            display: flex; justify-content: space-between;
+            font-size: 0.75rem; color: var(--text-dim);
         }
-
         .playlist {
-            list-style: none;
-            max-height: 240px;
-            overflow-y: auto;
+            list-style: none; max-height: 240px; overflow-y: auto;
             border: 1px solid rgba(0, 243, 255, 0.2);
             background: rgba(7, 10, 15, 0.6);
         }
-
         .playlist li {
             padding: 12px 16px;
             border-bottom: 1px solid rgba(0, 243, 255, 0.1);
-            cursor: pointer;
-            font-size: 0.85rem;
-            display: flex;
-            justify-content: space-between;
+            cursor: pointer; font-size: 0.85rem;
+            display: flex; justify-content: space-between;
             transition: 0.15s;
         }
-
-        .playlist li:hover {
-            background: rgba(0, 243, 255, 0.1);
-        }
-
+        .playlist li:hover { background: rgba(0, 243, 255, 0.1); }
         .playlist li.active {
             background: rgba(0, 255, 136, 0.12);
             color: var(--neon-emerald);
@@ -260,14 +191,13 @@
     <div class="section-title">Аудио-терминал (Авто-плейлист)</div>
     <div class="player-box">
         <div class="now-playing" id="trackTitle">Сканирование папки music...</div>
-        
         <div class="controls">
             <button class="ctrl-btn" onclick="prevTrack()">|&lt; PREV</button>
             <button class="ctrl-btn" id="playBtn" onclick="togglePlay()">▶ PLAY</button>
             <button class="ctrl-btn" onclick="nextTrack()">NEXT &gt;|</button>
-            <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8" style="margin-left:auto; accent-color: #00ff88;" title="Громкость">
+            <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8"
+                   style="margin-left:auto; accent-color: #00ff88;" title="Громкость">
         </div>
-
         <div class="progress-container" id="progressBox" onclick="seek(event)">
             <div class="progress-bar" id="progressBar"></div>
         </div>
@@ -283,32 +213,199 @@
 
 <script>
     const USERNAME = 'nadezdatagirova17-eng';
-    const REPO = 'nadezdatagirova17-eng.github.io';
-    const FOLDER = 'music';
-    const API_URL = `https://github.com{USERNAME}/${REPO}/contents/${FOLDER}`;
+    const REPO     = 'nadezdatagirova17-eng.github.io';
+    const FOLDER   = 'music';
+    // ВАЖНО: api.github.com, а не github.com
+    const API_URL  = `https://api.github.com/repos/${USERNAME}/${REPO}/contents/${FOLDER}`;
 
-    const audio = document.getElementById('audio');
-    const playBtn = document.getElementById('playBtn');
-    const trackTitle = document.getElementById('trackTitle');
-    const playlistEl = document.getElementById('playlist');
-    const progressBar = document.getElementById('progressBar');
+    const audio         = document.getElementById('audio');
+    const playBtn       = document.getElementById('playBtn');
+    const trackTitle    = document.getElementById('trackTitle');
+    const playlistEl    = document.getElementById('playlist');
+    const progressBar   = document.getElementById('progressBar');
     const currentTimeEl = document.getElementById('currentTime');
-    const durationEl = document.getElementById('duration');
-    const volumeSlider = document.getElementById('volume');
+    const durationEl    = document.getElementById('duration');
+    const volumeSlider  = document.getElementById('volume');
+    const progressBox   = document.getElementById('progressBox');
 
     let tracks = [];
     let currentIndex = 0;
+    let isPlaying = false;
 
     audio.volume = volumeSlider.value;
 
     volumeSlider.addEventListener('input', () => {
-        audio.volume = volumeSlider.value;
+        audio.volume = parseFloat(volumeSlider.value);
     });
 
     function formatTime(sec) {
-        if (isNaN(sec)) return '00:00';
+        if (isNaN(sec) || sec < 0) return '00:00';
         const m = Math.floor(sec / 60);
         const s = Math.floor(sec % 60);
         return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
     }
 
+    // ---------- Загрузка списка треков ----------
+    async function loadTracks() {
+        try {
+            // Кэш на 1 час, чтобы не упираться в лимит GitHub API (60 req/hour)
+            const cacheKey = `tracks_${USERNAME}_${REPO}_${FOLDER}`;
+            const cached = localStorage.getItem(cacheKey);
+            if (cached) {
+                const { data, ts } = JSON.parse(cached);
+                if (Date.now() - ts < 3600_000) {
+                    applyTracks(data);
+                    return;
+                }
+            }
+
+            const res = await fetch(API_URL, {
+                headers: { 'Accept': 'application/vnd.github+json' }
+            });
+            if (!res.ok) {
+                if (res.status === 404) {
+                    throw new Error('Папка music не найдена в репозитории');
+                }
+                if (res.status === 403) {
+                    throw new Error('Лимит GitHub API исчерпан. Попробуйте позже.');
+                }
+                throw new Error(`HTTP ${res.status}`);
+            }
+            const data = await res.json();
+
+            // Оставляем только аудиофайлы
+            const audioFiles = data.filter(item =>
+                item.type === 'file' &&
+                /\.(mp3|ogg|wav|m4a|flac|aac)$/i.test(item.name)
+            );
+
+            localStorage.setItem(cacheKey, JSON.stringify({
+                data: audioFiles,
+                ts: Date.now()
+            }));
+
+            applyTracks(audioFiles);
+        } catch (err) {
+            console.error(err);
+            trackTitle.textContent = 'ОШИБКА: ' + err.message;
+            playlistEl.innerHTML = `<li style="cursor:default;color:#ff5c5c">
+                Не удалось загрузить плейлист: ${err.message}
+            </li>`;
+        }
+    }
+
+    function applyTracks(list) {
+        tracks = list;
+        if (!tracks.length) {
+            trackTitle.textContent = 'Папка music пуста или не содержит аудиофайлов';
+            return;
+        }
+        renderPlaylist();
+        loadTrack(0);
+    }
+
+    function renderPlaylist() {
+        playlistEl.innerHTML = '';
+        tracks.forEach((t, i) => {
+            const li = document.createElement('li');
+            li.textContent = t.name;
+            li.dataset.index = i;
+            li.addEventListener('click', () => {
+                loadTrack(i);
+                playAudio();
+            });
+            playlistEl.appendChild(li);
+        });
+    }
+
+    function updateActiveItem() {
+        [...playlistEl.children].forEach((li, i) => {
+            li.classList.toggle('active', i === currentIndex);
+        });
+    }
+
+    // ---------- Управление воспроизведением ----------
+    function loadTrack(index) {
+        if (!tracks.length) return;
+        currentIndex = (index + tracks.length) % tracks.length;
+        const track = tracks[currentIndex];
+
+        // download_url — прямой URL к файлу на raw.githubusercontent.com
+        audio.src = track.download_url;
+        audio.load();
+
+        trackTitle.textContent = track.name;
+        progressBar.style.width = '0%';
+        currentTimeEl.textContent = '00:00';
+        durationEl.textContent = '00:00';
+
+        updateActiveItem();
+    }
+
+    function playAudio() {
+        audio.play().then(() => {
+            isPlaying = true;
+            playBtn.textContent = '⏸ PAUSE';
+        }).catch(err => {
+            console.error('play() failed:', err);
+            trackTitle.textContent = 'Не удалось воспроизвести: ' + err.message;
+        });
+    }
+
+    function togglePlay() {
+        if (!tracks.length) return;
+        if (audio.paused) {
+            playAudio();
+        } else {
+            audio.pause();
+            isPlaying = false;
+            playBtn.textContent = '▶ PLAY';
+        }
+    }
+
+    function prevTrack() {
+        if (!tracks.length) return;
+        loadTrack(currentIndex - 1);
+        playAudio();
+    }
+
+    function nextTrack() {
+        if (!tracks.length) return;
+        loadTrack(currentIndex + 1);
+        playAudio();
+    }
+
+    function seek(event) {
+        if (!audio.duration) return;
+        const rect = progressBox.getBoundingClientRect();
+        const ratio = (event.clientX - rect.left) / rect.width;
+        audio.currentTime = ratio * audio.duration;
+    }
+
+    // ---------- События audio ----------
+    audio.addEventListener('timeupdate', () => {
+        if (!audio.duration) return;
+        const pct = (audio.currentTime / audio.duration) * 100;
+        progressBar.style.width = pct + '%';
+        currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+        durationEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('ended', () => {
+        // Авто-переход к следующему треку
+        nextTrack();
+    });
+
+    audio.addEventListener('error', () => {
+        console.error('Audio error', audio.error);
+        trackTitle.textContent = 'Ошибка загрузки трека: ' + tracks[currentIndex]?.name;
+    });
+
+    // ---------- Старт ----------
+    loadTracks();
+</script>
+</body>
+</html>
