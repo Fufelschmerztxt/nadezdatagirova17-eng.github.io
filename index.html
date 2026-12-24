@@ -12,7 +12,6 @@
             --panel-bg: rgba(13, 19, 28, 0.85);
             --neon-cyan: #00f3ff;
             --neon-emerald: #00ff88;
-            --neon-purple: #b829ff;
             --grid-line: rgba(0, 243, 255, 0.07);
             --text-main: #e2f1f8;
             --text-dim: #6c8899;
@@ -33,7 +32,6 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
-            /* Изометрическая сетка и лучи шейдеров как в MC рендерах */
             background-image: 
                 radial-gradient(circle at 15% 15%, rgba(0, 243, 255, 0.15) 0%, transparent 45%),
                 radial-gradient(circle at 85% 85%, rgba(0, 255, 136, 0.12) 0%, transparent 45%),
@@ -53,7 +51,6 @@
             position: relative;
         }
 
-        /* Угловые воксельные маркеры */
         .terminal::before, .terminal::after {
             content: '';
             position: absolute;
@@ -105,7 +102,6 @@
             color: var(--neon-emerald);
         }
 
-        /* Ссылки на работы */
         .works-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -142,7 +138,6 @@
             margin-top: 4px;
         }
 
-        /* Плеер */
         .player-box {
             background: rgba(5, 8, 12, 0.9);
             border: 1px solid rgba(0, 255, 136, 0.35);
@@ -210,7 +205,6 @@
             color: var(--text-dim);
         }
 
-        /* Плейлист */
         .playlist {
             list-style: none;
             max-height: 240px;
@@ -251,16 +245,15 @@
 
     <div class="section-title">Мои проекты и ссылки</div>
     <div class="works-grid">
-        <!-- Замени href="#" на реальные ссылки на свои проекты -->
         <a href="https://github.com" target="_blank" class="work-btn">
             [01] GITHUB PROFILE
             <span>Исходный код и репозитории</span>
         </a>
-        <a href="отсутствует" target="_blank" class="work-btn">
+        <a href="#" target="_blank" class="work-btn">
             [02] МОЙ ПРОЕКТ #2
             <span>Описание твоей работы</span>
         </a>
-        <a href="отсутствует" target="_blank" class="work-btn">
+        <a href="#" target="_blank" class="work-btn">
             [03] МОЙ ПРОЕКТ #3
             <span>Сборка / Код / Мод</span>
         </a>
@@ -309,3 +302,13 @@
 
     volumeSlider.addEventListener('input', () => {
         audio.volume = volumeSlider.value;
+    });
+
+    async function loadPlaylist() {
+        try {
+            const res = await fetch(`https://github.com{USER}/${REPO}/contents/${FOLDER}`);
+            const files = await res.json();
+
+            tracks = files
+                .filter(f => f.name.toLowerCase().endsWith('.mp3'))
+                .map(f => ({
